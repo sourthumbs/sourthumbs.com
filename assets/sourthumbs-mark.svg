@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Sourthumbs emblem">
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="#111827"/>
+  <circle cx="32" cy="34" r="17" fill="#A3E635"/>
+  <path d="M32 17 C41.4 17 49 24.6 49 34 C49 43.4 41.4 51 32 51 Z" fill="#65A30D"/>
+  <circle cx="32" cy="34" r="6" fill="#111827"/>
+  <path d="M32 10 L35 16 L41 18 L35 20 L32 26 L29 20 L23 18 L29 16 Z" fill="#FEF08A"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="ProofCam camera mark">
+  <!-- Offset drop shadow -->
+  <rect x="7" y="17" width="52" height="40" rx="14" fill="#201C32"/>
+  <!-- Asymmetric shutter bump -->
+  <rect x="13" y="8" width="16" height="10" rx="5" fill="#FA95C9" stroke="#201C32" stroke-width="3"/>
+  <!-- Butter-yellow rounded square camera body -->
+  <rect x="5" y="14" width="52" height="40" rx="14" fill="#FFD84A" stroke="#201C32" stroke-width="3"/>
+  <!-- Viewfinder dot -->
+  <circle cx="47" cy="23" r="3" fill="#201C32"/>
+  <!-- Outer lens ring -->
+  <circle cx="31" cy="34" r="13" fill="#FFFFFF" stroke="#201C32" stroke-width="3"/>
+  <!-- Inner brand violet lens -->
+  <circle cx="31" cy="34" r="8" fill="#5037CF" stroke="#201C32" stroke-width="2.5"/>
+  <!-- Lens reflection dot -->
+  <circle cx="28" cy="31" r="2.2" fill="#A6E9D5"/>
+  <!-- Signature 4-point glint crossing upper-right lens edge -->
+  <path d="M41 18 L42.9 23.1 L48 25 L42.9 26.9 L41 32 L39.1 26.9 L34 25 L39.1 23.1 Z" fill="#FFFFFF" stroke="#201C32" stroke-width="2" stroke-linejoin="round"/>
+</svg>
