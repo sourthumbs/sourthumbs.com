@@ -1,0 +1,13 @@
+{
+  "name": "sourthumbs-com",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "sourthumbs.com", "custom_domain": true },
+    { "pattern": "www.sourthumbs.com", "custom_domain": true }
+  ]
+}
