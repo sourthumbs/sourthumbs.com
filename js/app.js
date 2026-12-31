@@ -324,7 +324,6 @@
     const verdictBody = document.getElementById("pc-verdict-body");
     const shaEl = document.getElementById("pc-sha");
     const wmEl = document.getElementById("pc-wm");
-    const fileInput = document.getElementById("pc-local-file");
 
     const MODES = {
       original: {
@@ -469,35 +468,6 @@
 
     document.querySelectorAll("[data-pc-mode]").forEach((btn) => {
       btn.addEventListener("click", () => setMode(btn.dataset.pcMode));
-    });
-
-    fileInput.addEventListener("change", async () => {
-      const file = fileInput.files && fileInput.files[0];
-      if (!file) return;
-      const buf = await file.arrayBuffer();
-      const hash = await sha256Hex(buf);
-
-      // Draw local preview onto canvas
-      const url = URL.createObjectURL(file);
-      const img = new Image();
-      img.onload = () => {
-        ctx.fillStyle = "#1C1830";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        const scale = Math.min(canvas.width / img.width, canvas.height / img.height);
-        const dw = img.width * scale;
-        const dh = img.height * scale;
-        ctx.drawImage(img, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
-        URL.revokeObjectURL(url);
-      };
-      img.src = url;
-
-      document.querySelectorAll("[data-pc-mode]").forEach((b) => b.classList.remove("active"));
-      verdictEl.className = "pc-verdict match";
-      verdictHead.textContent = `🔒 Hashed locally: ${file.name}`;
-      verdictBody.textContent = "Computed 100% on your device with zero bytes uploaded. Open proofcam.me to check this photo against signed Secure Enclave records.";
-      shaEl.textContent = `${hash.slice(0, 16)}…${hash.slice(-8)}`;
-      wmEl.textContent = `${(file.size / 1024).toFixed(1)} KB · Local only`;
-      toast("Photo hashed 100% locally — zero bytes uploaded");
     });
 
     setMode("original");
