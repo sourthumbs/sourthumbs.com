@@ -811,7 +811,208 @@
     drawPaperkeep();
   }
 
-  // ─── 4. COPY BUTTONS ─────────────────────────────────────────────────────
+  // ─── 4. THRIVE PLATE LIVE INGREDIENT & OFFLINE MEAL DEMO ────────────────
+  function initThrivePlateDemo() {
+    const ingInput = document.getElementById("tp-ing-input");
+    const insightsOut = document.getElementById("tp-insights-out");
+    const mealInput = document.getElementById("tp-meal-input");
+    const macrosGrid = document.getElementById("tp-macros-grid");
+    const mealItemsOut = document.getElementById("tp-meal-items");
+    if (!ingInput || !insightsOut || !mealInput) return;
+
+    const PRESETS = {
+      trailmix: "Ingredients: Rolled oats, roasted almonds, honey, cane sugar, soybean oil, contains 2% or less of: sea salt, Red 40, soy lecithin. May contain peanuts.",
+      cracker: "Ingredients: Enriched wheat flour, cheddar cheese (pasteurized milk, cheese culture, salt, enzymes), canola oil, yeast, Yellow 6, TBHQ. Contains: Wheat, Milk.",
+      oats: "Ingredients: 100% whole grain rolled oats.",
+    };
+
+    const ALLERGENS = [
+      { id: "tree nuts", label: "Tree nuts", words: ["almond", "almonds", "walnut", "walnuts", "cashew", "cashews", "pecan", "pecans", "pistachio", "pistachios", "hazelnut", "hazelnuts", "tree nut", "tree nuts"] },
+      { id: "peanuts", label: "Peanuts", words: ["peanut", "peanuts", "peanut butter"] },
+      { id: "milk", label: "Milk", words: ["milk", "whey", "casein", "butter", "cream", "cheese", "yogurt", "dairy"] },
+      { id: "wheat", label: "Wheat", words: ["wheat", "wheat flour", "semolina", "durum", "spelt"] },
+      { id: "shellfish", label: "Shellfish", words: ["shellfish", "shrimp", "shrimps", "crab", "crabs", "lobster", "clam", "oyster"] },
+      { id: "soy", label: "Soy", words: ["soy", "soya", "soybean", "soybeans", "soy lecithin", "tofu"] },
+    ];
+
+    const ADDITIVES = [
+      { name: "Synthetic food dyes", words: ["red 40", "yellow 5", "yellow 6", "blue 1", "e129", "e102", "e110"], note: "Petroleum-derived synthetic color detected in ingredients." },
+      { name: "Artificial sweeteners", words: ["sucralose", "aspartame", "acesulfame", "saccharin"], note: "Non-nutritive artificial sweetener detected." },
+      { name: "Refined seed oils", words: ["soybean oil", "canola oil", "corn oil", "vegetable oil", "sunflower oil"], note: "Matches personal watchlist preference (refined seed oil)." },
+      { name: "BHA / BHT / TBHQ", words: ["bha", "bht", "tbhq"], note: "Synthetic antioxidant preservative detected." },
+    ];
+
+    const USDA_MINI = [
+      { keys: ["egg", "eggs"], name: "Whole Egg (Large, 50g)", kcalPerUnit: 77.5, p: 6.3, c: 0.6, f: 5.3, fiber: 0, unit: "large" },
+      { keys: ["oatmeal", "oats"], name: "Cooked Oatmeal (1 cup)", kcalPerUnit: 166, p: 5.9, c: 28.1, f: 3.6, fiber: 4.0, unit: "cup" },
+      { keys: ["avocado"], name: "Avocado (1 whole, 150g)", kcalPerUnit: 240, p: 3.0, c: 12.8, f: 22.0, fiber: 10.1, unit: "whole" },
+      { keys: ["chicken", "chicken breast"], name: "Grilled Chicken Breast (1 oz)", kcalPerUnit: 46.8, p: 8.8, c: 0, f: 1.0, fiber: 0, unit: "oz" },
+      { keys: ["white rice", "rice"], name: "Cooked White Rice (1 cup)", kcalPerUnit: 205, p: 4.3, c: 44.5, f: 0.4, fiber: 0.6, unit: "cup" },
+      { keys: ["broccoli"], name: "Steamed Broccoli (1 cup)", kcalPerUnit: 55, p: 3.7, c: 11.2, f: 0.6, fiber: 5.1, unit: "cup" },
+      { keys: ["greek yogurt", "yogurt"], name: "Plain Greek Yogurt (1 cup)", kcalPerUnit: 146, p: 24.5, c: 9.0, f: 0.9, fiber: 0, unit: "cup" },
+      { keys: ["banana"], name: "Medium Banana (118g)", kcalPerUnit: 105, p: 1.3, c: 27.0, f: 0.4, fiber: 3.1, unit: "medium" },
+      { keys: ["almonds", "almond"], name: "Raw Almonds (1 oz)", kcalPerUnit: 164, p: 6.0, c: 6.1, f: 14.2, fiber: 3.5, unit: "oz" },
+    ];
+
+    const activeAllergens = new Set(["tree nuts", "peanuts"]);
+
+    function matchWord(word, text) {
+      const esc = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return new RegExp(`(?<![a-z0-9])${esc}(?![a-z0-9])`, "i").test(text);
+    }
+
+    function renderIngredients() {
+      const raw = ingInput.value || "";
+      const mayMatch = raw.match(/(?:may\s+contain|manufactured\s+in\s+a\s+facility)[^.]*\.?/i);
+      const mayText = mayMatch ? mayMatch[0] : "";
+      const mainText = mayMatch ? raw.replace(mayMatch[0], " ") : raw;
+
+      const rows = [];
+      const declaredFound = new Set();
+      ALLERGENS.forEach((a) => {
+        if (a.words.some((w) => matchWord(w, mainText))) {
+          declaredFound.add(a.id);
+          const isUser = activeAllergens.has(a.id);
+          rows.push({
+            tone: isUser ? "alert" : "caution",
+            badge: isUser ? "Your Allergen" : "Declared",
+            title: isUser ? `ALLERGEN ALERT: ${a.label}` : `Declared allergen: ${a.label}`,
+            detail: isUser ? "Matches your saved allergen profile in Thrive Plate." : "Detected directly in ingredient statement.",
+          });
+        }
+      });
+
+      ALLERGENS.forEach((a) => {
+        if (!declaredFound.has(a.id) && a.words.some((w) => matchWord(w, mayText))) {
+          const isUser = activeAllergens.has(a.id);
+          rows.push({
+            tone: isUser ? "alert" : "caution",
+            badge: "May Contain",
+            title: `May contain / facility warning: ${a.label}`,
+            detail: "Separated from declared ingredients so cross-contact warnings stay crystal clear.",
+          });
+        }
+      });
+
+      ADDITIVES.forEach((ad) => {
+        if (ad.words.some((w) => matchWord(w, mainText))) {
+          rows.push({ tone: "caution", badge: "Additive", title: ad.name, detail: ad.note });
+        }
+      });
+
+      if (rows.length === 0) {
+        rows.push({
+          tone: "positive",
+          badge: "Clean Label",
+          title: "No flagged additives or matching allergens in text",
+          detail: "Single whole-food ingredient list — zero artificial dyes, sweeteners, or preservatives detected.",
+        });
+      }
+
+      insightsOut.innerHTML = rows.map((r) => `
+        <div class="tp-insight-row ${r.tone}">
+          <div><strong>${r.title}</strong><span>${r.detail}</span></div>
+          <span class="tp-badge-mini">${r.badge}</span>
+        </div>
+      `).join("");
+    }
+
+    function parseQty(clause) {
+      const m = clause.match(/^\s*(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)/);
+      if (!m) return 1;
+      const tok = m[1].trim();
+      if (tok.includes(" ")) {
+        const [whole, frac] = tok.split(/\s+/);
+        const [n, d] = frac.split("/").map(Number);
+        return Number(whole) + (d ? n / d : 0);
+      }
+      if (tok.includes("/")) {
+        const [n, d] = tok.split("/").map(Number);
+        return d ? n / d : 1;
+      }
+      return Math.min(100, Math.max(0.01, Number(tok)));
+    }
+
+    function renderMeal() {
+      const clauses = (mealInput.value || "").split(/,|;|\band\b/i).map((s) => s.trim()).filter(Boolean);
+      let totKcal = 0, totP = 0, totC = 0, totF = 0;
+      const items = [];
+
+      clauses.forEach((clause) => {
+        const qty = parseQty(clause);
+        const lower = clause.toLowerCase();
+        const match = USDA_MINI.find((f) => f.keys.some((k) => lower.includes(k)));
+        if (!match) return;
+        const kcal = Math.round(match.kcalPerUnit * qty);
+        const p = +(match.p * qty).toFixed(1);
+        const c = +(match.c * qty).toFixed(1);
+        const f = +(match.f * qty).toFixed(1);
+        totKcal += kcal; totP += p; totC += c; totF += f;
+        items.push({ name: match.name, qty, kcal, p, c, f });
+      });
+
+      macrosGrid.innerHTML = `
+        <div class="tp-macro-box"><strong>${Math.round(totKcal)}</strong><span>Calories</span></div>
+        <div class="tp-macro-box"><strong>${Math.round(totP)}g</strong><span>Protein</span></div>
+        <div class="tp-macro-box"><strong>${Math.round(totC)}g</strong><span>Carbs</span></div>
+        <div class="tp-macro-box"><strong>${Math.round(totF)}g</strong><span>Fat</span></div>
+      `;
+      mealItemsOut.innerHTML = items.length
+        ? items.map((it) => `
+            <div class="tp-meal-row">
+              <div><strong>${it.qty}× ${it.name}</strong><small>P ${it.p}g · C ${it.c}g · F ${it.f}g · USDA Offline</small></div>
+              <span class="tp-meal-kcal">${it.kcal} kcal</span>
+            </div>
+          `).join("")
+        : `<div class="tp-meal-row"><span>Try typing: "3 large eggs, 1 cup cooked oatmeal, 1/2 avocado"</span></div>`;
+    }
+
+    document.querySelectorAll("[data-tp-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tpTab;
+        document.querySelectorAll("[data-tp-tab]").forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        document.getElementById("tp-pane-ingredients").classList.toggle("active", target === "ingredients");
+        document.getElementById("tp-pane-meal").classList.toggle("active", target === "meal");
+      });
+    });
+
+    document.querySelectorAll("[data-tp-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ingInput.value = PRESETS[btn.dataset.tpPreset] || "";
+        document.querySelectorAll("[data-tp-preset]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderIngredients();
+      });
+    });
+
+    document.querySelectorAll("[data-tp-allergen]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.tpAllergen;
+        if (activeAllergens.has(key)) activeAllergens.delete(key);
+        else activeAllergens.add(key);
+        btn.classList.toggle("active", activeAllergens.has(key));
+        renderIngredients();
+      });
+    });
+
+    document.querySelectorAll("[data-tp-meal]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mealInput.value = btn.dataset.tpMeal;
+        renderMeal();
+      });
+    });
+
+    ingInput.addEventListener("input", renderIngredients);
+    mealInput.addEventListener("input", renderMeal);
+
+    renderIngredients();
+    renderMeal();
+  }
+
+  // ─── 5. COPY BUTTONS ─────────────────────────────────────────────────────
   function initCopyButtons() {
     document.querySelectorAll("[data-copy]").forEach((btn) => {
       btn.addEventListener("click", async () => {
@@ -830,6 +1031,7 @@
     initGuitarSharkDemo();
     initProofCamLab();
     initPaperkeepDemo();
+    initThrivePlateDemo();
     initCopyButtons();
   });
 })();

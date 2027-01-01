@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sourthumbs — Open-Source Software Built to Help People</title>
-  <meta name="description" content="Sourthumbs is an open-source home for 100% free, local-first software: Guitar Shark, ProofCam, Paperkeep, and open developer tools. Try our apps live right here." />
+  <meta name="description" content="Sourthumbs is an open-source home for 100% free, local-first software: Guitar Shark, ProofCam, Paperkeep, Thrive Plate, and open developer tools. Try our apps live right here." />
   <meta name="theme-color" content="#FAFAF9" />
   <meta property="og:title" content="Sourthumbs — Open-Source Software Built to Help People" />
-  <meta property="og:description" content="Zero paywalls. Zero tracking. Try Guitar Shark, ProofCam, Paperkeep, and open-source tools live right on sourthumbs.com." />
+  <meta property="og:description" content="Zero paywalls. Zero tracking. Try Guitar Shark, ProofCam, Paperkeep, Thrive Plate, and open-source tools live right on sourthumbs.com." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sourthumbs.com/" />
   <link rel="icon" type="image/svg+xml" href="/assets/sourthumbs-mark.svg" />
@@ -24,6 +24,7 @@
         <a href="#guitarshark">Guitar Shark</a>
         <a href="#proofcam">ProofCam</a>
         <a href="#paperkeep">Paperkeep</a>
+        <a href="#thrive-plate">Thrive Plate</a>
         <a href="#open-tools">Open Tools</a>
       </nav>
       <div class="st-nav-right">
@@ -44,9 +45,10 @@
           Nothing here is for sale. Every tool runs locally on your own device, publishes its source code openly on GitHub, and stays free forever. Try our apps live right below.
         </p>
         <div class="hero-actions">
-          <a class="cta cta-primary" href="#guitarshark">Try Guitar Shark Live ↓</a>
-          <a class="cta cta-secondary" href="#proofcam">Try ProofCam Live ↓</a>
-          <a class="cta cta-secondary" href="#paperkeep">Try Paperkeep Live ↓</a>
+          <a class="cta cta-primary" href="#guitarshark">Try Guitar Shark ↓</a>
+          <a class="cta cta-secondary" href="#proofcam">Try ProofCam ↓</a>
+          <a class="cta cta-secondary" href="#paperkeep">Try Paperkeep ↓</a>
+          <a class="cta cta-secondary" href="#thrive-plate">Try Thrive Plate ↓</a>
         </div>
       </div>
 
@@ -456,11 +458,141 @@
       </div>
     </section>
 
-    <!-- CHAPTER 4: OPEN-SOURCE INDEX -->
+    <!-- CHAPTER 4: THRIVE PLATE (BOTANICAL LINEN & FOREST EMERALD) -->
+    <section id="thrive-plate" class="chapter-thriveplate" aria-label="Thrive Plate">
+      <div class="wrap">
+        <div class="chapter-head">
+          <div class="tp-head-mark">
+            <img src="/assets/thriveplate-icon.png" alt="Thrive Plate app icon" width="46" height="46" />
+            <span>Thrive Plate</span>
+          </div>
+          <div class="chapter-index">04 · Free Food Scanner &amp; Nutrition Tracker · MIT License</div>
+          <h2>Scan any label. Track your day. Keep every byte on your iPhone.</h2>
+          <p>
+            No sign-in walls. No $15/month paywalls. Thrive Plate reads Nutrition Facts &amp; ingredient lists 100% on-device with Apple Vision, ships 117 curated USDA whole foods offline, and flags allergens &amp; additives transparently — try the live analyzer below.
+          </p>
+        </div>
+
+        <div class="chapter-grid">
+          <!-- LIVE INTERACTIVE THRIVE PLATE LAB -->
+          <div class="tp-lab" aria-label="Interactive Thrive Plate label analyzer and offline meal builder">
+            <div class="tp-lab-top">
+              <span class="tp-live-pill"><span class="tp-live-dot" aria-hidden="true"></span>Live App Demo</span>
+              <div class="tp-tabs" role="tablist" aria-label="Thrive Plate demo modes">
+                <button type="button" class="tp-tab active" data-tp-tab="ingredients" role="tab" aria-selected="true">Ingredient Scanner</button>
+                <button type="button" class="tp-tab" data-tp-tab="meal" role="tab" aria-selected="false">Offline Meal Log</button>
+              </div>
+            </div>
+
+            <!-- Mode 1: Live Ingredient & Allergen Insights -->
+            <div class="tp-pane active" id="tp-pane-ingredients">
+              <div class="tp-presets">
+                <button type="button" class="tp-pill active" data-tp-preset="trailmix">Trail Mix Bar</button>
+                <button type="button" class="tp-pill" data-tp-preset="cracker">Cheese Crackers</button>
+                <button type="button" class="tp-pill" data-tp-preset="oats">Rolled Oats</button>
+              </div>
+
+              <label for="tp-ing-input" class="tp-label">Ingredient Label Text (Edit or Paste Any Label)</label>
+              <textarea id="tp-ing-input" class="tp-textarea" rows="3">Ingredients: Rolled oats, roasted almonds, honey, cane sugar, soybean oil, contains 2% or less of: sea salt, Red 40, soy lecithin. May contain peanuts.</textarea>
+
+              <div class="tp-toggle-row">
+                <span class="tp-label">Your Allergen Profile</span>
+                <div class="tp-chips" id="tp-allergen-chips">
+                  <button type="button" class="tp-chip-btn active" data-tp-allergen="tree nuts">Tree nuts</button>
+                  <button type="button" class="tp-chip-btn active" data-tp-allergen="peanuts">Peanuts</button>
+                  <button type="button" class="tp-chip-btn" data-tp-allergen="milk">Milk</button>
+                  <button type="button" class="tp-chip-btn" data-tp-allergen="wheat">Wheat</button>
+                  <button type="button" class="tp-chip-btn" data-tp-allergen="shellfish">Shellfish</button>
+                  <button type="button" class="tp-chip-btn" data-tp-allergen="soy">Soy</button>
+                </div>
+              </div>
+
+              <div class="tp-insights-out" id="tp-insights-out" aria-live="polite"></div>
+              <p class="tp-disclaimer">Allergen detection parses available text and distinguishes declared vs. may-contain warnings. Always check the physical package.</p>
+            </div>
+
+            <!-- Mode 2: Offline Natural-Language Meal Parser -->
+            <div class="tp-pane" id="tp-pane-meal">
+              <label for="tp-meal-input" class="tp-label">Type Any Meal (100% Offline USDA Math)</label>
+              <div class="tp-meal-bar">
+                <input id="tp-meal-input" class="tp-input" value="3 large eggs, 1 cup cooked oatmeal, 1/2 avocado" placeholder="e.g. 2 large eggs, 1 cup cooked oatmeal" />
+              </div>
+              <div class="tp-presets" style="margin-top:8px">
+                <button type="button" class="tp-pill" data-tp-meal="3 large eggs, 1 cup cooked oatmeal, 1/2 avocado">Breakfast Plate</button>
+                <button type="button" class="tp-pill" data-tp-meal="6 oz grilled chicken breast, 1 cup cooked white rice, 1 cup broccoli">High-Protein Lunch</button>
+                <button type="button" class="tp-pill" data-tp-meal="1 cup greek yogurt, 1 banana, 1 oz almonds">Quick Snack</button>
+              </div>
+              <div class="tp-macros-grid" id="tp-macros-grid"></div>
+              <div class="tp-meal-items" id="tp-meal-items"></div>
+            </div>
+          </div>
+
+          <!-- THRIVE PLATE SPECS & LINKS -->
+          <div class="tp-side">
+            <div class="tp-badges">
+              <span class="tp-chip forest">100% Free Forever</span>
+              <span class="tp-chip amber">Zero Sign-In Required</span>
+              <span class="tp-chip">On-Device Vision OCR</span>
+              <span class="tp-chip">51/51 Automated Tests</span>
+            </div>
+
+            <div class="tp-steps">
+              <div class="tp-step">
+                <span class="tp-step-num">01</span>
+                <div>
+                  <strong>Scan barcodes, Nutrition Facts &amp; ingredients offline</strong>
+                  <span>Hardware-accelerated UPC/EAN scanning with optional Open Food Facts lookup, plus 100% on-device Apple Vision OCR that discards photos immediately after reading.</span>
+                </div>
+              </div>
+              <div class="tp-step">
+                <span class="tp-step-num">02</span>
+                <div>
+                  <strong>Transparent insights — never a black-box score</strong>
+                  <span>Canonical Big-9 allergen alerts (separating Declared vs. May Contain), additive detection, personal watchlist, and single-rounding Decimal nutrition math.</span>
+                </div>
+              </div>
+              <div class="tp-step">
+                <span class="tp-step-num">03</span>
+                <div>
+                  <strong>Offline-Only Mode, encrypted transfer &amp; full control</strong>
+                  <span>Block all network calls with one switch, move phones using AES-256-GCM .thriveplate backups over Files or AirDrop, sync optionally with Apple Health, or wipe everything in two taps.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tp-hairline-list">
+              <a class="tp-link-row" href="https://apps.apple.com/app/id6759237289" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <strong>Thrive Plate 2.0 on the App Store</strong>
+                  <span>iPhone &amp; iPad · Free forever · Zero subscriptions or sign-in</span>
+                </div>
+                <span class="tp-arrow-go">APP STORE ↗</span>
+              </a>
+              <a class="tp-link-row" href="https://github.com/sourthumbs/thrive-plate/releases/tag/v2.0.0" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <strong>Thrive Plate v2.0.0 Open-Source Release</strong>
+                  <span>Pure Swift 6 ThrivePlateCore + SwiftData lossless v1.1 upgrade</span>
+                </div>
+                <span class="tp-arrow-go">RELEASE ↗</span>
+              </a>
+              <a class="tp-link-row" href="https://github.com/sourthumbs/thrive-plate/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <strong>Zero-Data Privacy Policy</strong>
+                  <span>Zero accounts, zero developer servers, zero tracking SDKs</span>
+                </div>
+                <span class="tp-arrow-go">PRIVACY ↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: OPEN-SOURCE INDEX -->
     <section id="open-tools" class="chapter-oss" aria-label="More free open-source tools">
       <div class="wrap">
         <div class="chapter-head">
-          <div class="chapter-index">04 · github.com/sourthumbs</div>
+          <div class="chapter-index">05 · github.com/sourthumbs</div>
           <h2>More free open-source tools.</h2>
           <p>Public repositories built for musicians, creators, and developers who prefer local-first software they can inspect and own.</p>
         </div>
@@ -550,6 +682,7 @@
         <a href="https://guitarshark.app" target="_blank" rel="noopener noreferrer">Guitar Shark</a>
         <a href="https://proofcam.me" target="_blank" rel="noopener noreferrer">ProofCam</a>
         <a href="https://github.com/sourthumbs/paperkeep" target="_blank" rel="noopener noreferrer">Paperkeep</a>
+        <a href="https://github.com/sourthumbs/thrive-plate" target="_blank" rel="noopener noreferrer">Thrive Plate</a>
         <a href="mailto:zane@devzane.ai">Contact</a>
       </div>
     </div>

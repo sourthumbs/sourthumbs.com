@@ -1089,7 +1089,309 @@ section[id] { scroll-margin-top: 72px; }
   flex-shrink: 0;
 }
 
-/* ─── Chapter 4: OPEN-SOURCE INDEX (Mux-style Architectural Grid) ───────── */
+/* ─── Chapter 4: THRIVE PLATE (Botanical Linen & Forest Emerald) ────────── */
+.chapter-thriveplate {
+  --tp-forest: #184A38;
+  --tp-forest-hover: #12382A;
+  --tp-emerald: #23865F;
+  --tp-amber: #C97D1E;
+  --tp-amber-wash: rgba(201, 125, 30, 0.14);
+  --tp-ink: #13221C;
+  --tp-muted: #4C6158;
+  --tp-surface: #FFFFFF;
+  --tp-subtle: #EDF4F0;
+  --tp-canvas: #F5F9F6;
+  --tp-hairline: #D4E2DA;
+
+  padding: 96px 0 102px;
+  color: var(--tp-ink);
+  background:
+    radial-gradient(860px 360px at 50% 0%, rgba(35, 134, 95, 0.09), transparent 64%),
+    linear-gradient(180deg, #F6FAF7 0%, #EEF5F1 100%);
+  border-bottom: 1px solid var(--tp-hairline);
+}
+.chapter-thriveplate .chapter-index { color: var(--tp-forest); }
+.chapter-thriveplate .chapter-head h2 { color: var(--tp-ink); }
+.chapter-thriveplate .chapter-head p { color: var(--tp-muted); }
+
+.tp-head-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.tp-head-mark img {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(24, 74, 56, 0.2);
+  border: 1px solid rgba(24, 74, 56, 0.15);
+}
+.tp-head-mark span {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  color: var(--tp-forest);
+}
+
+.tp-lab {
+  background: var(--tp-surface);
+  border: 1px solid var(--tp-hairline);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 0 18px 44px rgba(19, 34, 28, 0.08);
+}
+.tp-lab-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.tp-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(24, 74, 56, 0.09);
+  color: var(--tp-forest);
+  border: 1px solid rgba(24, 74, 56, 0.22);
+}
+.tp-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tp-emerald);
+  box-shadow: 0 0 8px rgba(35, 134, 95, 0.7);
+}
+.tp-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tp-tab {
+  background: var(--tp-subtle);
+  border: 1px solid var(--tp-hairline);
+  color: var(--tp-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.tp-tab.active {
+  background: var(--tp-forest);
+  border-color: var(--tp-forest);
+  color: #fff;
+}
+.tp-pane { display: none; }
+.tp-pane.active { display: block; }
+
+.tp-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.tp-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 650;
+  background: var(--tp-subtle);
+  border: 1px solid var(--tp-hairline);
+  color: var(--tp-ink);
+  cursor: pointer;
+}
+.tp-pill.active {
+  background: var(--tp-forest);
+  border-color: var(--tp-forest);
+  color: #fff;
+}
+.tp-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tp-muted);
+  margin-bottom: 6px;
+}
+.tp-textarea, .tp-input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--tp-hairline);
+  border-radius: 12px;
+  background: var(--tp-canvas);
+  color: var(--tp-ink);
+  font-family: inherit;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  padding: 10px 12px;
+  resize: vertical;
+}
+.tp-textarea:focus, .tp-input:focus {
+  outline: 2px solid var(--tp-emerald);
+  border-color: var(--tp-emerald);
+}
+.tp-toggle-row { margin-top: 12px; }
+.tp-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.tp-chip-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--tp-subtle);
+  border: 1px solid var(--tp-hairline);
+  color: var(--tp-muted);
+  cursor: pointer;
+}
+.tp-chip-btn.active {
+  background: #B91C1C;
+  border-color: #B91C1C;
+  color: #fff;
+}
+
+.tp-insights-out {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+.tp-insight-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--tp-hairline);
+  background: var(--tp-canvas);
+  font-size: 0.84rem;
+}
+.tp-insight-row.alert {
+  background: #FEF2F2;
+  border-color: #FCA5A5;
+  color: #991B1B;
+}
+.tp-insight-row.caution {
+  background: #FFFBEB;
+  border-color: #FCD34D;
+  color: #92400E;
+}
+.tp-insight-row.positive {
+  background: #ECFDF5;
+  border-color: #6EE7B7;
+  color: #065F46;
+}
+.tp-insight-row strong { display: block; font-size: 0.86rem; }
+.tp-insight-row span { display: block; font-size: 0.78rem; opacity: 0.88; margin-top: 2px; }
+.tp-badge-mini {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.07);
+  flex-shrink: 0;
+}
+.tp-disclaimer {
+  margin: 12px 0 0;
+  font-size: 0.75rem;
+  color: var(--tp-muted);
+}
+
+.tp-macros-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+.tp-macro-box {
+  background: var(--tp-canvas);
+  border: 1px solid var(--tp-hairline);
+  border-radius: 12px;
+  padding: 10px 8px;
+  text-align: center;
+}
+.tp-macro-box strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--tp-forest);
+}
+.tp-macro-box span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  color: var(--tp-muted);
+  margin-top: 2px;
+}
+.tp-meal-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+}
+.tp-meal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--tp-canvas);
+  border: 1px solid var(--tp-hairline);
+  font-size: 0.84rem;
+}
+.tp-meal-row small { color: var(--tp-muted); display: block; font-size: 0.74rem; }
+.tp-meal-kcal { font-family: var(--font-mono); font-weight: 700; color: var(--tp-forest); flex-shrink: 0; }
+
+.tp-side { display: flex; flex-direction: column; gap: 20px; }
+.tp-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.tp-chip {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--tp-surface);
+  border: 1px solid var(--tp-hairline);
+  color: var(--tp-ink);
+}
+.tp-chip.forest { background: var(--tp-forest); border-color: var(--tp-forest); color: #fff; }
+.tp-chip.amber { background: var(--tp-amber-wash); border-color: rgba(201, 125, 30, 0.42); color: #7C4706; }
+
+.tp-steps { border-top: 1px solid var(--tp-hairline); }
+.tp-step { display: flex; gap: 14px; padding: 14px 4px; border-bottom: 1px solid var(--tp-hairline); }
+.tp-step-num { font-family: var(--font-mono); font-weight: 800; font-size: 0.78rem; color: var(--tp-amber); padding-top: 2px; }
+.tp-step strong { display: block; font-size: 0.96rem; color: var(--tp-ink); }
+.tp-step span { display: block; font-size: 0.85rem; color: var(--tp-muted); margin-top: 2px; }
+
+.tp-hairline-list { border-top: 1px solid var(--tp-hairline); }
+.tp-link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--tp-hairline);
+  transition: padding-left 0.14s, border-color 0.14s;
+}
+.tp-link-row:hover { padding-left: 8px; border-bottom-color: var(--tp-forest); }
+.tp-link-row strong { display: block; color: var(--tp-ink); font-size: 0.96rem; font-weight: 700; }
+.tp-link-row span { display: block; color: var(--tp-muted); font-size: 0.82rem; margin-top: 2px; }
+.tp-arrow-go { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--tp-forest); flex-shrink: 0; }
+
+/* ─── Chapter 5: OPEN-SOURCE INDEX (Mux-style Architectural Grid) ───────── */
 .chapter-oss {
   padding: 96px 0 96px;
   background: var(--st-paper);
