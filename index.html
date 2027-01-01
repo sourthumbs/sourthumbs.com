@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sourthumbs — Open-Source Software Built to Help People</title>
-  <meta name="description" content="Sourthumbs is an open-source home for 100% free, local-first software: Guitar Shark, ProofCam, and open developer tools. Try our apps live right here." />
+  <meta name="description" content="Sourthumbs is an open-source home for 100% free, local-first software: Guitar Shark, ProofCam, Paperkeep, and open developer tools. Try our apps live right here." />
   <meta name="theme-color" content="#FAFAF9" />
   <meta property="og:title" content="Sourthumbs — Open-Source Software Built to Help People" />
-  <meta property="og:description" content="Zero paywalls. Zero tracking. Try Guitar Shark, ProofCam, and open-source tools live right on sourthumbs.com." />
+  <meta property="og:description" content="Zero paywalls. Zero tracking. Try Guitar Shark, ProofCam, Paperkeep, and open-source tools live right on sourthumbs.com." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sourthumbs.com/" />
   <link rel="icon" type="image/svg+xml" href="/assets/sourthumbs-mark.svg" />
@@ -23,6 +23,7 @@
       <nav class="st-nav-center" aria-label="Primary">
         <a href="#guitarshark">Guitar Shark</a>
         <a href="#proofcam">ProofCam</a>
+        <a href="#paperkeep">Paperkeep</a>
         <a href="#open-tools">Open Tools</a>
       </nav>
       <div class="st-nav-right">
@@ -45,6 +46,7 @@
         <div class="hero-actions">
           <a class="cta cta-primary" href="#guitarshark">Try Guitar Shark Live ↓</a>
           <a class="cta cta-secondary" href="#proofcam">Try ProofCam Live ↓</a>
+          <a class="cta cta-secondary" href="#paperkeep">Try Paperkeep Live ↓</a>
         </div>
       </div>
 
@@ -58,7 +60,7 @@
           <div class="spec-cell">
             <span class="spec-num">02 / PRIVACY</span>
             <strong>100% On-Device</strong>
-            <span>Audio &amp; photo checks stay local</span>
+            <span>Audio, scans &amp; photos stay local</span>
           </div>
           <div class="spec-cell">
             <span class="spec-num">03 / TELEMETRY</span>
@@ -321,11 +323,144 @@
       </div>
     </section>
 
-    <!-- CHAPTER 3: OPEN-SOURCE INDEX -->
+    <!-- CHAPTER 3: PAPERKEEP (WARM ARCHIVAL PAPER & DEEP FOREST GREEN) -->
+    <section id="paperkeep" class="chapter-paperkeep" aria-label="Paperkeep">
+      <div class="wrap">
+        <div class="chapter-head">
+          <div class="pk-head-mark">
+            <img src="/assets/paperkeep-icon.png" alt="Paperkeep app icon" width="46" height="46" />
+            <span>Paperkeep</span>
+          </div>
+          <div class="chapter-index">03 · Free PDF Scanner · iOS &amp; iPadOS · Open Source</div>
+          <h2>A calm document scanner that just works — free forever.</h2>
+          <p>
+            Scan letters, multi-page contracts, receipts, front-and-back Medicare cards, and books into searchable PDFs and Word/Pages (.docx) documents with zero subscriptions, zero watermarks, zero servers, and zero tracking.
+          </p>
+        </div>
+
+        <div class="chapter-grid">
+          <!-- LIVE INTERACTIVE PAPERKEEP STUDIO DEMO -->
+          <div class="pk-studio" aria-label="Interactive Paperkeep scan, enhance, and sign demo">
+            <div class="pk-studio-top">
+              <span class="pk-live-pill"><span class="pk-live-dot" aria-hidden="true"></span>Live Scan &amp; Sign Demo</span>
+              <div class="pk-doc-tabs" role="tablist" aria-label="Sample scanned documents">
+                <button type="button" class="pk-doc-tab active" data-pk-doc="receipt" role="tab" aria-selected="true">Receipt</button>
+                <button type="button" class="pk-doc-tab" data-pk-doc="card" role="tab" aria-selected="false">Medicare Card</button>
+                <button type="button" class="pk-doc-tab" data-pk-doc="letter" role="tab" aria-selected="false">Clinic Letter</button>
+              </div>
+            </div>
+
+            <div class="pk-stage-wrap">
+              <canvas id="pk-canvas" width="560" height="360" aria-label="Interactive scanned document canvas with draggable signature"></canvas>
+              <span class="pk-stage-hint" id="pk-stage-hint">Drag the signature anywhere on the page</span>
+            </div>
+
+            <div class="pk-controls">
+              <div class="pk-control-group">
+                <span class="pk-label">Look Preset</span>
+                <div class="pk-pills" role="group" aria-label="Enhancement presets">
+                  <button type="button" class="pk-pill active" data-pk-look="crisp">Crisp Paper</button>
+                  <button type="button" class="pk-pill" data-pk-look="original">Original Photo</button>
+                  <button type="button" class="pk-pill" data-pk-look="bw">Black &amp; White</button>
+                </div>
+              </div>
+
+              <div class="pk-sliders">
+                <label class="pk-slider-field">
+                  <span>Exposure <strong id="pk-exp-val">+0.2 EV</strong></span>
+                  <input type="range" id="pk-exp" min="-100" max="100" value="20" />
+                </label>
+                <label class="pk-slider-field">
+                  <span>Contrast <strong id="pk-con-val">1.15×</strong></span>
+                  <input type="range" id="pk-con" min="60" max="170" value="115" />
+                </label>
+              </div>
+
+              <div class="pk-sig-row">
+                <div class="pk-swatches" role="group" aria-label="Signature ink color">
+                  <span class="pk-label" style="margin:0 4px 0 0">Signature Ink</span>
+                  <button type="button" class="pk-swatch active" data-pk-ink="#161616" style="background:#161616" aria-label="Black ink" title="Black"></button>
+                  <button type="button" class="pk-swatch" data-pk-ink="#1646A0" style="background:#1646A0" aria-label="Royal Blue ink" title="Royal Blue"></button>
+                  <button type="button" class="pk-swatch" data-pk-ink="#145C38" style="background:#145C38" aria-label="Forest Green ink" title="Forest Green"></button>
+                  <button type="button" class="pk-swatch" data-pk-ink="#A21D32" style="background:#A21D32" aria-label="Crimson Red ink" title="Crimson Red"></button>
+                  <button type="button" class="pk-swatch" data-pk-ink="#59288C" style="background:#59288C" aria-label="Deep Purple ink" title="Deep Purple"></button>
+                </div>
+                <div class="pk-sig-actions">
+                  <button type="button" class="pk-mini-btn" id="pk-sig-smaller" title="Make signature smaller" aria-label="Make signature smaller">A−</button>
+                  <button type="button" class="pk-mini-btn" id="pk-sig-larger" title="Make signature larger" aria-label="Make signature larger">A+</button>
+                  <button type="button" class="pk-mini-btn" id="pk-sig-toggle">Hide Signature</button>
+                  <button type="button" class="pk-mini-btn primary" id="pk-copy-ocr">Copy OCR Text</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PAPERKEEP SPECS & LINKS -->
+          <div class="pk-side">
+            <div class="pk-badges">
+              <span class="pk-chip forest">Submitted to App Store (174 Countries)</span>
+              <span class="pk-chip gold">Zero Subscriptions · $0 Forever</span>
+              <span class="pk-chip">100% On-Device OCR</span>
+              <span class="pk-chip">Zero Telemetry Verified</span>
+            </div>
+
+            <div class="pk-steps">
+              <div class="pk-step">
+                <span class="pk-step-num">01</span>
+                <div>
+                  <strong>Designed for effortless, elderly-friendly clarity</strong>
+                  <span>Giant high-contrast buttons, anti-skew auto-capture, dual-sided ID/Medicare card sheet mode, book-spread splitting, and AX5 Dynamic Type accessibility.</span>
+                </div>
+              </div>
+              <div class="pk-step">
+                <span class="pk-step-num">02</span>
+                <div>
+                  <strong>Granular edits, multi-color signatures &amp; Word export</strong>
+                  <span>Tune Exposure, Contrast, Shadows, Highlights, and Warmth, place draggable pinch-to-zoom vector signatures, and export searchable PDFs or structured Word / Pages (.docx) files.</span>
+                </div>
+              </div>
+              <div class="pk-step">
+                <span class="pk-step-num">03</span>
+                <div>
+                  <strong>Nested folders, encrypted phone transfer &amp; total control</strong>
+                  <span>Organize with folders &amp; tags, move phones using AES-256-GCM .paperkeep backups over iCloud Drive, Google Drive, Dropbox, or AirDrop, plus 30-day Trash and one-tap Delete All Data.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pk-hairline-list">
+              <a class="pk-link-row" href="https://github.com/sourthumbs/paperkeep/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <strong>Paperkeep v1.0.0 Release (iOS &amp; iPadOS)</strong>
+                  <span>Submitted to App Store Review across 174 countries · Release notes &amp; audit details</span>
+                </div>
+                <span class="pk-arrow-go">RELEASE ↗</span>
+              </a>
+              <a class="pk-link-row" href="https://github.com/sourthumbs/paperkeep" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <strong>Open-Source Swift 6 Repository</strong>
+                  <span>Zero-telemetry native SwiftUI + Apple Vision + CoreImage + CryptoKit</span>
+                </div>
+                <span class="pk-arrow-go">GITHUB ↗</span>
+              </a>
+              <a class="pk-link-row" href="https://github.com/sourthumbs/paperkeep/blob/master/PRIVACY.md" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <strong>Zero-Data Privacy Pledge</strong>
+                  <span>Zero accounts, zero servers, zero analytics — verified via otool -L binary audit</span>
+                </div>
+                <span class="pk-arrow-go">PRIVACY ↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: OPEN-SOURCE INDEX -->
     <section id="open-tools" class="chapter-oss" aria-label="More free open-source tools">
       <div class="wrap">
         <div class="chapter-head">
-          <div class="chapter-index">03 · github.com/sourthumbs</div>
+          <div class="chapter-index">04 · github.com/sourthumbs</div>
           <h2>More free open-source tools.</h2>
           <p>Public repositories built for musicians, creators, and developers who prefer local-first software they can inspect and own.</p>
         </div>
@@ -414,6 +549,7 @@
         <a href="https://github.com/sourthumbs" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://guitarshark.app" target="_blank" rel="noopener noreferrer">Guitar Shark</a>
         <a href="https://proofcam.me" target="_blank" rel="noopener noreferrer">ProofCam</a>
+        <a href="https://github.com/sourthumbs/paperkeep" target="_blank" rel="noopener noreferrer">Paperkeep</a>
         <a href="mailto:zane@devzane.ai">Contact</a>
       </div>
     </div>

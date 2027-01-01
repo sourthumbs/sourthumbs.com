@@ -473,7 +473,345 @@
     setMode("original");
   }
 
-  // ─── 3. COPY BUTTONS ─────────────────────────────────────────────────────
+  // ─── 3. PAPERKEEP LIVE SCAN, ENHANCE & SIGN STUDIO ──────────────────────
+  function initPaperkeepDemo() {
+    const canvas = document.getElementById("pk-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const expSlider = document.getElementById("pk-exp");
+    const conSlider = document.getElementById("pk-con");
+    const expVal = document.getElementById("pk-exp-val");
+    const conVal = document.getElementById("pk-con-val");
+    const sigToggle = document.getElementById("pk-sig-toggle");
+    const sigSmaller = document.getElementById("pk-sig-smaller");
+    const sigLarger = document.getElementById("pk-sig-larger");
+    const copyOCRBtn = document.getElementById("pk-copy-ocr");
+    const hintEl = document.getElementById("pk-stage-hint");
+
+    const DOCS = {
+      receipt: {
+        header: "COMMUNITY PHARMACY",
+        sub: "MAIN ST · BOERNE, TX · 01/01/2027",
+        lines: [
+          "Prescription Refill (90-Day)     $14.50",
+          "Vitamin D3 2000 IU               $12.25",
+          "Subtotal                         $26.75",
+          "TOTAL PAID                       $26.75",
+        ],
+        footer: "Thank you · FSA/HSA Eligible Receipt",
+        ocr: "COMMUNITY PHARMACY\nMAIN ST · BOERNE, TX · 01/01/2027\nPrescription Refill (90-Day)  $14.50\nVitamin D3 2000 IU  $12.25\nTOTAL PAID  $26.75",
+      },
+      card: {
+        header: "MEDICARE HEALTH INSURANCE",
+        sub: "SAMPLE DUAL-SIDED CARD · PRINT ON 1 SHEET",
+        lines: [
+          "Name: JANE A. SAMPLE",
+          "Hospital (Part A)       Effective 01/01/2024",
+          "Medical  (Part B)       Effective 01/01/2024",
+          "Back Side: Member Services 1-800-555-0199",
+        ],
+        footer: "Front & Back Combined · Letter / A4 Ready",
+        ocr: "MEDICARE HEALTH INSURANCE\nName: JANE A. SAMPLE\nHospital (Part A) Effective 01/01/2024\nMedical (Part B) Effective 01/01/2024\nMember Services 1-800-555-0199",
+      },
+      letter: {
+        header: "FAMILY WELLNESS CLINIC",
+        sub: "ANNUAL VISIT SUMMARY · DR. E. MORALES",
+        lines: [
+          "Blood Pressure: 118 / 74 mmHg (Normal)",
+          "Lab Panel: All markers within target range",
+          "Next Routine Checkup: July 2027",
+          "Patient Acknowledgment Signature Below:",
+        ],
+        footer: "Export as Searchable PDF or Word (.docx)",
+        ocr: "FAMILY WELLNESS CLINIC\nANNUAL VISIT SUMMARY · DR. E. MORALES\nBlood Pressure: 118 / 74 mmHg (Normal)\nLab Panel: All markers within target range\nNext Routine Checkup: July 2027",
+      },
+    };
+
+    const state = {
+      docKey: "receipt",
+      look: "crisp",
+      exposure: 0.2,
+      contrast: 1.15,
+      ink: "#161616",
+      showSig: true,
+      sigX: 356,
+      sigY: 254,
+      sigScale: 1.0,
+      dragging: false,
+      dragOffsetX: 0,
+      dragOffsetY: 0,
+    };
+
+    // Smooth cursive fountain-pen vector signature strokes (matches Paperkeep's vector ink model)
+    const SIG_STROKES = [
+      [[0.04, 0.68], [0.09, 0.24], [0.16, 0.16], [0.14, 0.56], [0.09, 0.72], [0.18, 0.64], [0.25, 0.44], [0.30, 0.62], [0.36, 0.46], [0.42, 0.62], [0.49, 0.44], [0.55, 0.62], [0.64, 0.24], [0.61, 0.62], [0.70, 0.50], [0.77, 0.60], [0.87, 0.50], [0.95, 0.54]],
+      [[0.12, 0.84], [0.48, 0.77], [0.94, 0.74]],
+    ];
+
+    function sigBox() {
+      const w = 136 * state.sigScale;
+      const h = 44 * state.sigScale;
+      return { x: state.sigX - w / 2, y: state.sigY - h / 2, w, h };
+    }
+
+    function drawPaperkeep() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const doc = DOCS[state.docKey];
+
+      // Desk background with subtle archival tone
+      ctx.save();
+      ctx.fillStyle = state.look === "original" ? "#D6CBB8" : "#E8E3D8";
+      ctx.fillRect(0, 0, w, h);
+
+      // Paper sheet geometry (leaves clean archival margin below for the drag hint pill)
+      const px = 44, py = 18, pw = w - 88, ph = h - 58;
+
+      // Soft shadow under scanned page
+      ctx.shadowColor = "rgba(22, 32, 29, 0.16)";
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 6;
+      ctx.fillStyle = state.look === "original" ? "#F2EBDC" : "#FFFFFF";
+      ctx.fillRect(px, py, pw, ph);
+      ctx.shadowColor = "transparent";
+
+      // Subtle original-photo shadow gradient if "Original Photo" look is active
+      if (state.look === "original") {
+        const shade = ctx.createLinearGradient(px, py, px + pw, py + ph);
+        shade.addColorStop(0, "rgba(120, 95, 60, 0.14)");
+        shade.addColorStop(0.55, "rgba(255, 255, 255, 0.0)");
+        shade.addColorStop(1, "rgba(80, 62, 42, 0.16)");
+        ctx.fillStyle = shade;
+        ctx.fillRect(px, py, pw, ph);
+      }
+
+      // Header accent stripe (or B&W grayscale)
+      ctx.fillStyle = state.look === "bw" ? "#222222" : (state.docKey === "card" ? "#1646A0" : "#1D3C34");
+      ctx.fillRect(px, py, pw, 8);
+
+      // Document Typography
+      ctx.fillStyle = state.look === "bw" ? "#111111" : "#16201D";
+      ctx.font = "800 18px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText(doc.header, px + 26, py + 44);
+
+      ctx.fillStyle = state.look === "bw" ? "#444444" : "#53605A";
+      ctx.font = "600 11px ui-monospace, Menlo, monospace";
+      ctx.fillText(doc.sub, px + 26, py + 64);
+
+      ctx.strokeStyle = state.look === "bw" ? "#CCCCCC" : "#DDD7CD";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(px + 26, py + 76);
+      ctx.lineTo(px + pw - 26, py + 76);
+      ctx.stroke();
+
+      ctx.fillStyle = state.look === "bw" ? "#111111" : "#1E2925";
+      ctx.font = "500 13.5px ui-monospace, Menlo, monospace";
+      doc.lines.forEach((line, idx) => {
+        ctx.fillText(line, px + 26, py + 106 + idx * 30);
+      });
+
+      // Signature baseline
+      ctx.strokeStyle = "#B8B2A6";
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(px + 26, py + ph - 52);
+      ctx.lineTo(px + pw - 26, py + ph - 52);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = "#6B7470";
+      ctx.font = "600 10.5px ui-monospace, Menlo, monospace";
+      ctx.fillText(doc.footer, px + 26, py + ph - 22);
+
+      // Apply real Exposure & Contrast adjustment to the scanned paper region
+      const imgData = ctx.getImageData(px, py, pw, ph);
+      const d = imgData.data;
+      const expMul = Math.pow(2, state.exposure * 0.45);
+      const con = state.contrast;
+      const isBW = state.look === "bw";
+      for (let i = 0; i < d.length; i += 4) {
+        let r = d[i], g = d[i + 1], b = d[i + 2];
+        if (isBW) {
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          r = g = b = lum;
+        }
+        r = ((r * expMul - 128) * con) + 128;
+        g = ((g * expMul - 128) * con) + 128;
+        b = ((b * expMul - 128) * con) + 128;
+        d[i] = r < 0 ? 0 : r > 255 ? 255 : r;
+        d[i + 1] = g < 0 ? 0 : g > 255 ? 255 : g;
+        d[i + 2] = b < 0 ? 0 : b > 255 ? 255 : b;
+      }
+      ctx.putImageData(imgData, px, py);
+
+      // Paperkeep signature burnished-gold crop lock-on corner ticks
+      ctx.strokeStyle = "#C3812A";
+      ctx.lineWidth = 2.5;
+      const corner = 16;
+      const corners = [
+        [px, py, 1, 1],
+        [px + pw, py, -1, 1],
+        [px, py + ph, 1, -1],
+        [px + pw, py + ph, -1, -1],
+      ];
+      corners.forEach(([cx, cy, dx, dy]) => {
+        ctx.beginPath();
+        ctx.moveTo(cx + dx * corner, cy);
+        ctx.lineTo(cx, cy);
+        ctx.lineTo(cx, cy + dy * corner);
+        ctx.stroke();
+      });
+
+      // Draw crisp multi-color vector signature overlay (always stays razor-sharp over the adjusted scan!)
+      if (state.showSig) {
+        const box = sigBox();
+        // Subtle selection guide while dragging
+        ctx.save();
+        ctx.strokeStyle = state.dragging ? "#C3812A" : "rgba(195, 129, 42, 0.45)";
+        ctx.lineWidth = state.dragging ? 1.8 : 1;
+        ctx.setLineDash([4, 3]);
+        ctx.strokeRect(box.x - 6, box.y - 4, box.w + 12, box.h + 8);
+        ctx.setLineDash([]);
+
+        ctx.strokeStyle = state.ink;
+        ctx.lineWidth = 2.5 * Math.sqrt(state.sigScale);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        SIG_STROKES.forEach((stroke) => {
+          if (stroke.length < 2) return;
+          const pts = stroke.map(([nx, ny]) => [box.x + nx * box.w, box.y + ny * box.h]);
+          ctx.beginPath();
+          ctx.moveTo(pts[0][0], pts[0][1]);
+          for (let i = 1; i < pts.length - 1; i++) {
+            const mx = (pts[i][0] + pts[i + 1][0]) / 2;
+            const my = (pts[i][1] + pts[i + 1][1]) / 2;
+            ctx.quadraticCurveTo(pts[i][0], pts[i][1], mx, my);
+          }
+          const last = pts[pts.length - 1];
+          ctx.lineTo(last[0], last[1]);
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    function pointerToCanvas(ev) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: ((ev.clientX - rect.left) / rect.width) * canvas.width,
+        y: ((ev.clientY - rect.top) / rect.height) * canvas.height,
+      };
+    }
+
+    canvas.addEventListener("pointerdown", (ev) => {
+      if (!state.showSig) return;
+      const pt = pointerToCanvas(ev);
+      const box = sigBox();
+      if (pt.x >= box.x - 16 && pt.x <= box.x + box.w + 16 && pt.y >= box.y - 16 && pt.y <= box.y + box.h + 16) {
+        state.dragging = true;
+        state.dragOffsetX = pt.x - state.sigX;
+        state.dragOffsetY = pt.y - state.sigY;
+        canvas.classList.add("dragging");
+        canvas.setPointerCapture(ev.pointerId);
+        if (hintEl) hintEl.textContent = "Drop anywhere inside the page";
+        drawPaperkeep();
+      }
+    });
+
+    canvas.addEventListener("pointermove", (ev) => {
+      if (!state.dragging) return;
+      const pt = pointerToCanvas(ev);
+      const halfW = (136 * state.sigScale) / 2;
+      const halfH = (44 * state.sigScale) / 2;
+      state.sigX = Math.max(54 + halfW, Math.min(canvas.width - 54 - halfW, pt.x - state.dragOffsetX));
+      state.sigY = Math.max(30 + halfH, Math.min(canvas.height - 46 - halfH, pt.y - state.dragOffsetY));
+      drawPaperkeep();
+    });
+
+    function endDrag() {
+      if (!state.dragging) return;
+      state.dragging = false;
+      canvas.classList.remove("dragging");
+      if (hintEl) hintEl.textContent = "Signature placed · Drag anytime to move";
+      drawPaperkeep();
+    }
+    canvas.addEventListener("pointerup", endDrag);
+    canvas.addEventListener("pointercancel", endDrag);
+
+    document.querySelectorAll("[data-pk-doc]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.docKey = btn.dataset.pkDoc;
+        document.querySelectorAll("[data-pk-doc]").forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        drawPaperkeep();
+      });
+    });
+
+    document.querySelectorAll("[data-pk-look]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.look = btn.dataset.pkLook;
+        document.querySelectorAll("[data-pk-look]").forEach((b) => b.classList.toggle("active", b === btn));
+        drawPaperkeep();
+      });
+    });
+
+    expSlider.addEventListener("input", () => {
+      state.exposure = Number(expSlider.value) / 100;
+      expVal.textContent = `${state.exposure >= 0 ? "+" : ""}${state.exposure.toFixed(1)} EV`;
+      drawPaperkeep();
+    });
+
+    conSlider.addEventListener("input", () => {
+      state.contrast = Number(conSlider.value) / 100;
+      conVal.textContent = `${state.contrast.toFixed(2)}×`;
+      drawPaperkeep();
+    });
+
+    document.querySelectorAll("[data-pk-ink]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.ink = btn.dataset.pkInk;
+        state.showSig = true;
+        if (sigToggle) sigToggle.textContent = "Hide Signature";
+        document.querySelectorAll("[data-pk-ink]").forEach((b) => b.classList.toggle("active", b === btn));
+        drawPaperkeep();
+      });
+    });
+
+    sigSmaller.addEventListener("click", () => {
+      state.sigScale = Math.max(0.6, +(state.sigScale - 0.15).toFixed(2));
+      drawPaperkeep();
+    });
+    sigLarger.addEventListener("click", () => {
+      state.sigScale = Math.min(1.55, +(state.sigScale + 0.15).toFixed(2));
+      drawPaperkeep();
+    });
+    sigToggle.addEventListener("click", () => {
+      state.showSig = !state.showSig;
+      sigToggle.textContent = state.showSig ? "Hide Signature" : "Show Signature";
+      if (hintEl) hintEl.style.display = state.showSig ? "" : "none";
+      drawPaperkeep();
+    });
+
+    copyOCRBtn.addEventListener("click", async () => {
+      const text = DOCS[state.docKey].ocr;
+      try {
+        await navigator.clipboard.writeText(text);
+        toast("Copied extracted OCR text!");
+      } catch {
+        toast("OCR text ready to copy");
+      }
+    });
+
+    drawPaperkeep();
+  }
+
+  // ─── 4. COPY BUTTONS ─────────────────────────────────────────────────────
   function initCopyButtons() {
     document.querySelectorAll("[data-copy]").forEach((btn) => {
       btn.addEventListener("click", async () => {
@@ -491,6 +829,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     initGuitarSharkDemo();
     initProofCamLab();
+    initPaperkeepDemo();
     initCopyButtons();
   });
 })();
