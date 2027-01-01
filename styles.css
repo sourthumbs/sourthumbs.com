@@ -639,6 +639,9 @@ button { font-family: inherit; }
 }
 .pc-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--pc-ink); }
 .pc-btn:active { transform: translateY(1px); box-shadow: 0 2px 0 var(--pc-ink); }
+.pc-btn.ink { background: var(--pc-ink); color: #fff; box-shadow: 0 3px 0 var(--pc-brand); }
+.pc-btn.ink:hover { box-shadow: 0 4px 0 var(--pc-brand); }
+.pc-btn.ink:active { box-shadow: 0 2px 0 var(--pc-brand); }
 .pc-btn.violet { background: var(--pc-brand); color: #fff; }
 .pc-btn.butter { background: var(--pc-butter); color: var(--pc-ink); }
 .pc-btn.white { background: #fff; color: var(--pc-ink); }
